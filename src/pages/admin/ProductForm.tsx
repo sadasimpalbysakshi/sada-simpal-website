@@ -41,7 +41,8 @@ const ProductForm = ({ productId, onDone }: Props) => {
   const [loading, setLoading] = useState(!isNew);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [categories, setCategories] = useState<{ slug: string; name: string }[]>([]);
+  const [categories, setCategories] = useState<{ slug: string; name: string; image: string }[]>([]);
+  const [coverSrc, setCoverSrc] = useState<string | null>(null); // photo to make the category cover on save
   const fileRef = useRef<HTMLInputElement>(null);
 
   const [name, setName] = useState("");
@@ -63,7 +64,7 @@ const ProductForm = ({ productId, onDone }: Props) => {
   useEffect(() => {
     supabase
       .from("categories")
-      .select("slug,name")
+      .select("slug,name,image")
       .order("sort_order")
       .then(({ data }) => setCategories(data ?? []));
   }, []);
@@ -226,6 +227,11 @@ const ProductForm = ({ productId, onDone }: Props) => {
         if (error) throw error;
       }
 
+      if (coverSrc && images.includes(coverSrc)) {
+        const { error } = await supabase.from("categories").update({ image: coverSrc }).eq("slug", category);
+        if (error) throw error;
+      }
+
       await queryClient.invalidateQueries({ queryKey: ["catalog"] });
       toast.success(isNew ? "Product added — it's live on the website" : "Changes saved");
       onDone();
@@ -290,7 +296,11 @@ const ProductForm = ({ productId, onDone }: Props) => {
 
       <section className={box}>
         <h3 className="font-medium">2. Photos *</h3>
-        <p className="text-sm text-muted-foreground">The first photo is the main one. Use the arrows to reorder.</p>
+        <p className="text-sm text-muted-foreground">
+          The first photo is the main one. Use the arrows to reorder. Tap the ★ on a photo to make it the
+          cover picture of <strong>{categories.find((c) => c.slug === category)?.name ?? "its category"}</strong> on
+          the website — it changes when you press Save, and you can change it again any time.
+        </p>
         <div className="flex flex-wrap gap-3">
           {images.map((src, i) => (
             <div key={src} className="relative h-28 w-24 overflow-hidden rounded-sm border border-border bg-muted">
@@ -298,6 +308,24 @@ const ProductForm = ({ productId, onDone }: Props) => {
               {i === 0 && (
                 <span className="absolute left-0 top-0 bg-primary px-1.5 py-0.5 text-[10px] text-primary-foreground">Main</span>
               )}
+              {(() => {
+                const isCover =
+                  coverSrc === src ||
+                  (coverSrc === null && categories.find((c) => c.slug === category)?.image === src);
+                return (
+                  <button
+                    type="button"
+                    aria-label={isCover ? "This photo is the category cover" : "Make this photo the category cover"}
+                    aria-pressed={isCover}
+                    onClick={() => setCoverSrc(isCover ? null : src)}
+                    className={`absolute left-0 top-6 px-1.5 py-0.5 text-[10px] ${
+                      isCover ? "bg-amber-400 text-black" : "bg-background/90"
+                    }`}
+                  >
+                    {isCover ? "★ Cover" : "☆ Cover"}
+                  </button>
+                );
+              })()}
               <button
                 type="button"
                 aria-label="Remove photo"

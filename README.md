@@ -36,6 +36,7 @@ npm run build    # production build into dist/
 Never put the Supabase **secret / service_role** key anywhere in this project. The URL and publishable key in `src/lib/supabase.ts` are meant to be public.
 
 ## Changelog
+- **Dec 2026** — Admin: on a product, tap ☆ Cover on any photo to make it the cover picture of its category (applies on Save; change any time).
 - **Dec 2026** — Category "Gifting" shown as **Gift Hampers** (run `supabase/update_gift_hampers.sql` once; address `/collections/gifting` unchanged) with a "Customise a hamper" button. **Bulk & Corporate** added to the top menu. Dispatch time now **4–5 business days**, delivery **5–8 business days**. Product page says "Made to order · dispatched in 4–5 business days". Footer/contact email set to `sadasimpalbysakshi54@gmail.com`. Sitemap now generated automatically from the database at build time.
 - **Nov 2026** — Logo favicon and share image; "Loved by our customers" reviews section and "Follow us on Instagram" section (self-hosted videos/photos from `public/insta/`).
 - **Nov 2026** — Live on sadasimpalbysakshi.in (Cloudflare Pages); products, variants, stock, orders and admin panel in Supabase.
