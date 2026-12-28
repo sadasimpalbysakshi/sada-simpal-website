@@ -19,6 +19,7 @@ const buildMenu = (collections: { slug: string; name: string }[]) => [
   { to: "/", label: "Home" },
   { to: "/shop", label: "Shop All" },
   ...collections.map((c) => ({ to: `/collections/${c.slug}`, label: c.name })),
+  { to: "/bulk-orders", label: "Bulk & Corporate" },
   { to: "/about", label: "Our Story" },
   { to: "/contact", label: "Contact Us" },
 ];
@@ -91,7 +92,7 @@ const Header = () => {
 
       {/* Desktop menu row */}
       <div className="hidden border-t border-border lg:block">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-7 gap-y-2 px-8 py-3">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-8 py-3">
           {MENU.map((item) => (
             <NavLink key={item.to} to={item.to} end={item.to === "/"} className={navLinkClass}>
               {item.label}
@@ -116,9 +117,6 @@ const Header = () => {
             ))}
             <Link to="/customize-order" className="py-3 text-base text-muted-foreground">
               Custom Orders
-            </Link>
-            <Link to="/bulk-orders" className="py-3 text-base text-muted-foreground">
-              Bulk &amp; Corporate Orders
             </Link>
           </div>
         </SheetContent>

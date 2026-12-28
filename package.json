@@ -6,7 +6,7 @@
   "homepage": "https://kishan6342.github.io/style-hub",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/make-sitemap.mjs && vite build",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist",
     "lint": "eslint .",

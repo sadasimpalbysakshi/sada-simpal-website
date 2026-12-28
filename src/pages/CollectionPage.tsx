@@ -55,6 +55,22 @@ const CollectionPage = () => {
           <span className="text-foreground">{collection.name}</span>
         </nav>
 
+        {collection.slug === "gifting" && (
+          <div className="mb-10 rounded-sm border border-border bg-secondary/40 p-6 text-center">
+            <h2 className="font-display text-2xl">Build your own hamper</h2>
+            <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">
+              For a baby shower, a wedding, a birthday or any special occasion — tell us who it is
+              for and your budget, and we'll put together a hamper just for you.
+            </p>
+            <Link
+              to="/customize-order"
+              className="mt-4 inline-block rounded-sm bg-primary px-6 py-2.5 text-sm text-primary-foreground hover:opacity-90"
+            >
+              Customise a hamper
+            </Link>
+          </div>
+        )}
+
         {loading ? (
           <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4" aria-busy="true">
             {Array.from({ length: 4 }).map((_, i) => (

@@ -49,7 +49,7 @@ const rawCollections: Collection[] = [
   { id: "3", name: "Accessories", description: "Gajras, hair accessories & keychains", image: "Collections/gajra.webp", slug: "accessories" },
   { id: "4", name: "Baby & Kids", description: "Cute, soft crochet pieces for little ones", image: "Collections/kids.webp", slug: "baby-kids" },
   { id: "5", name: "Home Decor", description: "Handmade crochet coasters & decor", image: "Collections/HomeDecor.webp", slug: "home-decor" },
-  { id: "6", name: "Gifting", description: "Thoughtful handmade gifts & gift sets", image: "Collections/keychains.webp", slug: "gifting" },
+  { id: "6", name: "Gift Hampers", description: "Hampers for kids, weddings or any occasion — customise yours", image: "Collections/keychains.webp", slug: "gifting" },
   { id: "7", name: "Apparel", description: "Stylish crochet tops, scarves & wearables", image: "Collections/womens.webp", slug: "apparel" },
 ];
 

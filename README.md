@@ -1,73 +1,41 @@
-# Welcome to your Lovable project
+# Sada Simpal — online shop
 
-## Project info
+Handmade crochet from Chirgaon, Jhansi. Live at https://sadasimpalbysakshi.in
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+**Stack:** React 18 + Vite + TypeScript + Tailwind · Supabase (database, login, image storage) · Cloudflare Pages (hosting).
+Online payments (Razorpay) are planned, not built yet — today checkout supports Cash on Delivery and UPI/Bank transfer.
 
-## How can I edit this code?
+## Everyday tasks (no code)
+| I want to… | Do this |
+|---|---|
+| Add / edit products, photos, prices, stock | `https://sadasimpalbysakshi.in/admin` |
+| See and update orders, read customer messages | `/admin` → Orders / Inbox |
+| Approve a customer review | Supabase → Table Editor → `reviews` → set `approved` = true |
 
-There are several ways of editing your application.
+## Where things live
+- `src/lib/site.ts` — business details: phone, email, Instagram, shipping fee/free-above, dispatch & delivery days, Instagram videos/photos file names.
+- `src/data/products.ts` — fallback products/categories shown only if the database is unreachable.
+- `src/components/layout/Header.tsx` — top menu (categories come from the database; "Bulk & Corporate" is added here).
+- `src/pages/` — one file per page. `src/pages/admin/` — the shop manager.
+- `public/` — files served as-is (favicons, `insta/` videos & photos, collection images, `robots.txt`, `sitemap.xml`).
+- `supabase/` — SQL to run in Supabase → SQL Editor. `schema_v2.sql` is the main schema; other files are one-off updates.
+- `scripts/make-sitemap.mjs` — runs automatically before every build and rewrites `public/sitemap.xml` from the live products.
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+## Publish a change
 ```
+git add . && git commit -m "what changed" && git push
+```
+Cloudflare Pages rebuilds in 1–2 minutes. Then hard-refresh (Cmd+Shift+R).
 
-**Edit a file directly in GitHub**
+## Run on your computer
+```
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build into dist/
+```
+Never put the Supabase **secret / service_role** key anywhere in this project. The URL and publishable key in `src/lib/supabase.ts` are meant to be public.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## Changelog
+- **Dec 2026** — Category "Gifting" shown as **Gift Hampers** (run `supabase/update_gift_hampers.sql` once; address `/collections/gifting` unchanged) with a "Customise a hamper" button. **Bulk & Corporate** added to the top menu. Dispatch time now **4–5 business days**, delivery **5–8 business days**. Product page says "Made to order · dispatched in 4–5 business days". Footer/contact email set to `sadasimpalbysakshi54@gmail.com`. Sitemap now generated automatically from the database at build time.
+- **Nov 2026** — Logo favicon and share image; "Loved by our customers" reviews section and "Follow us on Instagram" section (self-hosted videos/photos from `public/insta/`).
+- **Nov 2026** — Live on sadasimpalbysakshi.in (Cloudflare Pages); products, variants, stock, orders and admin panel in Supabase.

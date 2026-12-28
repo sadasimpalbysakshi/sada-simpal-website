@@ -23,7 +23,10 @@ const TRUST = [
 
 const HomePage = () => {
   const collections = useCollections();
-  const instaPhotos = collections.filter((c) => c.image).slice(0, 6);
+  const videos = SITE.instagramVideos.slice(0, 3);
+  const instaPhotos = SITE.instagramPhotos.length
+    ? SITE.instagramPhotos.slice(0, 6).map((f) => ({ id: f, name: "Sada Simpal on Instagram", image: withBase(`insta/${f}`) }))
+    : collections.filter((c) => c.image).slice(0, 6);
   return (
   <div>
     <Seo />
@@ -199,6 +202,20 @@ const HomePage = () => {
       <p className="mb-8 text-sm text-muted-foreground">
         Join our community for a closer look at our creations
       </p>
+      {videos.length > 0 && (
+        <div className="mx-auto mb-10 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {videos.map((v) => (
+            <video
+              key={v}
+              src={withBase(`insta/${v}`) + "#t=0.1"}
+              controls
+              playsInline
+              preload="metadata"
+              className="aspect-[9/16] w-full rounded-sm bg-foreground/5 object-cover"
+            />
+          ))}
+        </div>
+      )}
       <div className="mx-auto mb-8 grid max-w-5xl grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
         {instaPhotos.map((p) => (
           <a

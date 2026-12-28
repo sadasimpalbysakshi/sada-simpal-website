@@ -47,7 +47,7 @@ const pageContent: Record<
   "contact-us": {
     title: "Contact Us",
     content:
-      "Reach us at sadasimpalbysakshi@gmail.com or WhatsApp us anytime.",
+      "Reach us at sadasimpalbysakshi54@gmail.com or WhatsApp us anytime.",
   },
   "privacy-policy": {
     title: "Privacy Policy",

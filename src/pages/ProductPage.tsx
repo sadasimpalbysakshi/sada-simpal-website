@@ -252,7 +252,7 @@ const ProductPage = () => {
             ) : selected && !selected.madeToOrder && selected.stock <= 3 ? (
               <span className="text-amber-700">Only {selected.stock} left</span>
             ) : selected?.madeToOrder ? (
-              <span className="text-green-700">Available · made to order</span>
+              <span className="text-green-700">Made to order · dispatched in {SITE.shipping.dispatchDays}</span>
             ) : (
               <span className="text-green-700">Available</span>
             )}

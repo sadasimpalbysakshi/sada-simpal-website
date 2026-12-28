@@ -15,18 +15,21 @@ export const SITE = {
   // I used the one already shown publicly in the footer. Change if wrong.) ----
   whatsapp: "917388198240", // country code + number, no "+" or spaces
   phoneDisplay: "+91 73881 98240",
-  email: "sadasimpalbysakshi@gmail.com",
+  email: "sadasimpalbysakshi54@gmail.com",
   address: ["Chirgaon, Jhansi", "Uttar Pradesh 284301, India"],
   instagram: "https://www.instagram.com/sadasimpalbysakshi/",
   instagramHandle: "@sadasimpalbysakshi",
+  // Files you put in public/insta/ (see GO_LIVE_GUIDE). Just the file names, newest first.
+  instagramVideos: [] as string[], // e.g. "reel1.mp4"  (max 3 shown)
+  instagramPhotos: [] as string[], // e.g. "photo1.jpg" (max 6 shown; empty = use shop photos)
   facebook: "https://www.facebook.com/profile.php?id=61585877428311",
 
   // ---- Shipping & payment rules (edit to match what you actually do) ----
   shipping: {
     freeAbove: 999, // free shipping on orders at or above this amount (₹)
     flatFee: 60, // otherwise this flat fee (₹)
-    dispatchDays: "2–4 business days", // handmade: time to make & pack
-    deliveryDays: "4–7 business days", // courier transit
+    dispatchDays: "4–5 business days", // handmade: time to make & pack
+    deliveryDays: "5–8 business days", // courier transit
   },
   payments: {
     codEnabled: true,
