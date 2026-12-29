@@ -149,7 +149,7 @@ export const POLICIES: Record<string, Policy> = {
       {
         heading: "Payment",
         body: [
-          "We accept Cash on Delivery and UPI/bank transfer. For prepaid orders, production begins once payment is received.",
+          "We accept secure online payment (UPI, cards, netbanking and wallets via Razorpay). Production begins once your payment is received.",
         ],
       },
       {

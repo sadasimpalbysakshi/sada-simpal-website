@@ -78,7 +78,7 @@ const OrderSuccessPage = () => {
                   ? SITE.payments.upiId
                     ? `Pay ${formatPrice(order.total)} to UPI ID ${SITE.payments.upiId} and share the screenshot.`
                     : "We'll share payment details on WhatsApp to confirm your order."
-                  : "We confirm your order and start crafting. You pay in cash on delivery."}
+                  : "We confirm your order on WhatsApp and start crafting once your payment is received."}
               </li>
               <li>
                 Your piece is made and dispatched in {SITE.shipping.dispatchDays}, then delivered

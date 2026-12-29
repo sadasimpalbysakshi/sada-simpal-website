@@ -36,7 +36,7 @@ const FAQS = [
   },
   {
     q: "What payment methods do you accept?",
-    a: "Cash on Delivery and UPI / bank transfer. After you place an order, we confirm it on WhatsApp.",
+    a: "Secure online payment by UPI, cards, netbanking or wallets (via Razorpay). Your order is confirmed as soon as the payment goes through.",
   },
   {
     q: "Can I return or exchange an item?",

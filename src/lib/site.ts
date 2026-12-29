@@ -32,7 +32,7 @@ export const SITE = {
     deliveryDays: "5–8 business days", // courier transit
   },
   payments: {
-    codEnabled: true,
+    codEnabled: false, // Cash on Delivery is switched off
     codNote: "Pay in cash when your parcel arrives.",
     // Razorpay: UPI, cards, netbanking, wallets. Needs supabase/razorpay.sql + the 3 Edge Functions.
     onlineEnabled: true,
