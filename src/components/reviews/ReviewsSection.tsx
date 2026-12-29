@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { supabase } from "@/lib/supabase";
 import { toast } from "sonner";
@@ -77,7 +78,29 @@ export const ReviewsSection = () => {
   };
 
   const [showForm, setShowForm] = useState(false);
-  const shown = reviews.slice(0, 8);
+  const shown = reviews.slice(0, 30); // newest first (query is ordered by date, newest first)
+
+  /* ================= SLIDER ================= */
+  const railRef = useRef<HTMLDivElement>(null);
+  const pausedRef = useRef(false);
+
+  const slide = (dir: 1 | -1) => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const step = (rail.firstElementChild as HTMLElement | null)?.offsetWidth ?? rail.clientWidth;
+    const atEnd = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8;
+    if (dir === 1 && atEnd) rail.scrollTo({ left: 0, behavior: "smooth" });
+    else rail.scrollBy({ left: dir * (step + 20), behavior: "smooth" });
+  };
+
+  // gentle auto-roll; pauses while the visitor hovers or touches, and is off for reduced-motion users
+  useEffect(() => {
+    if (shown.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = window.setInterval(() => {
+      if (!pausedRef.current && !document.hidden) slide(1);
+    }, 5000);
+    return () => window.clearInterval(t);
+  }, [shown.length]);
 
   return (
     <section className="bg-[#FAF7F2] px-4 py-20 lg:px-8">
@@ -92,30 +115,61 @@ export const ReviewsSection = () => {
 
         {/* ================= REVIEW CARDS ================= */}
         {shown.length > 0 && (
-          <div className="mb-12 flex flex-wrap justify-center gap-5">
-            {shown.map((r) => (
-              <motion.figure
-                key={r.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="flex w-full flex-col items-center rounded-lg bg-white p-6 text-center shadow-sm sm:w-[calc(50%-0.625rem)] lg:w-[calc(25%-0.9375rem)]"
-              >
-                <div
-                  aria-hidden="true"
-                  className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-secondary font-display text-2xl"
+          <div
+            className="relative mb-12"
+            onMouseEnter={() => (pausedRef.current = true)}
+            onMouseLeave={() => (pausedRef.current = false)}
+            onTouchStart={() => (pausedRef.current = true)}
+            onFocus={() => (pausedRef.current = true)}
+            onBlur={() => (pausedRef.current = false)}
+          >
+            <div
+              ref={railRef}
+              role="region"
+              aria-label="Customer reviews, newest first"
+              className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {shown.map((r) => (
+                <figure
+                  key={r.id}
+                  className="flex w-[85%] shrink-0 snap-start flex-col items-center rounded-lg bg-white p-6 text-center shadow-sm sm:w-[calc(50%-0.625rem)] lg:w-[calc(25%-0.9375rem)]"
                 >
-                  {r.name.trim().charAt(0).toUpperCase()}
-                </div>
-                <div className="mb-3 text-yellow-500" aria-label={`${r.rating} out of 5 stars`}>
-                  {"★".repeat(r.rating)}
-                </div>
-                <blockquote className="mb-4 flex-1 text-sm leading-relaxed text-muted-foreground">
-                  “{r.text}”
-                </blockquote>
-                <figcaption className="text-sm font-medium">{r.name}</figcaption>
-              </motion.figure>
-            ))}
+                  <div
+                    aria-hidden="true"
+                    className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-secondary font-display text-2xl"
+                  >
+                    {r.name.trim().charAt(0).toUpperCase()}
+                  </div>
+                  <div className="mb-3 text-yellow-500" aria-label={`${r.rating} out of 5 stars`}>
+                    {"★".repeat(r.rating)}
+                  </div>
+                  <blockquote className="mb-4 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    “{r.text}”
+                  </blockquote>
+                  <figcaption className="text-sm font-medium">{r.name}</figcaption>
+                </figure>
+              ))}
+            </div>
+            {shown.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  aria-label="Previous reviews"
+                  onClick={() => slide(-1)}
+                  className="absolute left-0 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 rounded-full border border-border bg-background p-2 shadow-sm hover:bg-secondary md:block"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next reviews"
+                  onClick={() => slide(1)}
+                  className="absolute right-0 top-1/2 hidden -translate-y-1/2 translate-x-1/2 rounded-full border border-border bg-background p-2 shadow-sm hover:bg-secondary md:block"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </>
+            )}
           </div>
         )}
 
