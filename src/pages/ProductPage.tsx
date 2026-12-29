@@ -196,6 +196,8 @@ const ProductPage = () => {
             <img
               src={product.images[activeImage]}
               alt={product.name}
+              fetchPriority="high"
+              decoding="async"
               className="h-full w-full object-cover"
             />
           </div>

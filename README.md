@@ -39,6 +39,7 @@ npm run build    # production build into dist/
 Never put the Supabase **secret / service_role** key anywhere in this project. The URL and publishable key in `src/lib/supabase.ts` are meant to be public.
 
 ## Changelog
+- **Dec 2026** — **Speed**: the product list is remembered in the visitor's browser (repeat visits show products instantly, refreshed quietly in the background); early connection to the database; new admin photo uploads are smaller (max 1000 px, ~60–120 KB). Photos uploaded earlier keep their old size — re-upload the heaviest ones to slim them.
 - **Dec 2026** — **No-returns policy**: Shipping & Returns page, FAQ, product page panel, checkout note and Terms now say every piece is handmade to order — no returns or exchanges; only damaged/wrong items reported within 48 hours are replaced or refunded. Edit the wording in `src/content/policies.ts`.
 - **Dec 2026** — **Manual UPI / bank transfer switched off** (`upiEnabled: false` in `src/lib/site.ts`). Checkout now offers only **Pay online** (Razorpay: UPI, cards, netbanking, wallets).
 - **Dec 2026** — **Cash on Delivery switched off** (`codEnabled: false` in `src/lib/site.ts`; set `true` to bring it back). Payment page, FAQ and policy text now say online payment (Razorpay). The database function still accepts `cod` as a value, but the website no longer offers it.

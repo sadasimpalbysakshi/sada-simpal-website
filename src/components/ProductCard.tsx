@@ -38,6 +38,7 @@ const ProductCard = ({ product }: { product: Product }) => {
             src={product.images[0]}
             alt={product.name}
             loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
           <div className="absolute left-2 top-2 flex flex-col gap-1">

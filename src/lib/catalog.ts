@@ -81,8 +81,41 @@ export const fetchCatalog = async (): Promise<Catalog> => {
   };
 };
 
-export const useCatalog = () =>
-  useQuery({ queryKey: ["catalog"], queryFn: fetchCatalog, staleTime: 60_000, retry: 1 });
+// The last catalog is kept in this browser, so repeat visitors see products instantly
+// (even on slow networks) while fresh data loads quietly in the background.
+const CACHE_KEY = "sadasimpal-catalog-v1";
+const readCache = (): { data: Catalog; at: number } | undefined => {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (!raw) return undefined;
+    const c = JSON.parse(raw);
+    if (c?.data?.products?.length && Date.now() - c.at < 7 * 24 * 3600 * 1000) return c;
+  } catch {
+    /* ignore */
+  }
+  return undefined;
+};
+const fetchAndCache = async () => {
+  const data = await fetchCatalog();
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ data, at: Date.now() }));
+  } catch {
+    /* storage full / private mode – fine */
+  }
+  return data;
+};
+
+export const useCatalog = () => {
+  const cached = readCache();
+  return useQuery({
+    queryKey: ["catalog"],
+    queryFn: fetchAndCache,
+    staleTime: 2 * 60_000,
+    retry: 1,
+    initialData: cached?.data,
+    initialDataUpdatedAt: cached?.at,
+  });
+};
 
 /** Categories for menus. Shows the built-in list while loading or if offline. */
 export const useCollections = (): Collection[] => {

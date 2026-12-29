@@ -1,6 +1,6 @@
 import { supabase } from "@/lib/supabase";
 
-const MAX_SIDE = 1400;
+const MAX_SIDE = 1000; // plenty sharp for product pages, keeps each photo ~60–120 KB
 
 /** Shrinks a phone photo (often 5–10 MB) to a web-friendly WebP before uploading. */
 const toWebp = async (file: File): Promise<Blob> => {
@@ -11,7 +11,7 @@ const toWebp = async (file: File): Promise<Blob> => {
   canvas.height = Math.round(bitmap.height * scale);
   canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   return await new Promise<Blob>((resolve, reject) =>
-    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Could not process image"))), "image/webp", 0.85)
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Could not process image"))), "image/webp", 0.8)
   );
 };
 
