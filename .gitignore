@@ -23,3 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 _backup_before_upgrade/
+
+# secrets — never commit
+.env
+.env.*
+!.env.example

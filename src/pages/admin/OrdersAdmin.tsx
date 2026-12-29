@@ -31,6 +31,7 @@ type Order = {
   pincode: string;
   notes: string | null;
   payment_method: string;
+  payment_status?: string;
   items: { name: string; size: string; color: string; price: number; quantity: number }[];
   subtotal: number;
   shipping: number;
@@ -122,7 +123,15 @@ const OrdersAdmin = () => {
                     </p>
                     <p className="text-xs text-muted-foreground">
                       {new Date(o.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })} ·{" "}
-                      {o.payment_method === "cod" ? "Cash on delivery" : "UPI / bank"}
+                      {o.payment_method === "cod"
+                        ? "Cash on delivery"
+                        : o.payment_method === "online"
+                          ? o.payment_status === "paid"
+                            ? "✅ PAID online (Razorpay)"
+                            : o.payment_status === "failed"
+                              ? "❌ Online payment failed"
+                              : "⏳ Online — NOT paid yet"
+                          : "UPI / bank"}
                     </p>
                   </div>
                   <div className="text-right">

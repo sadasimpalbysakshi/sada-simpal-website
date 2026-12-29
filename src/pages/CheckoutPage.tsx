@@ -13,6 +13,7 @@ import {
   placeOrder,
 } from "@/lib/orders";
 import { queryClient } from "@/lib/queryClient";
+import { payOnline } from "@/lib/razorpay";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -43,6 +44,8 @@ const CheckoutPage = () => {
   const [busy, setBusy] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [failedOrder, setFailedOrder] = useState<PlacedOrder | null>(null);
+  // An online-payment order that is saved but not paid yet (popup closed / payment failed)
+  const [unpaid, setUnpaid] = useState<PlacedOrder | null>(null);
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -53,7 +56,7 @@ const CheckoutPage = () => {
     state: "Uttar Pradesh",
     pincode: "",
     notes: "",
-    payment: SITE.payments.codEnabled ? "cod" : "upi",
+    payment: SITE.payments.onlineEnabled ? "online" : SITE.payments.codEnabled ? "cod" : "upi",
   });
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<any>) =>
@@ -62,10 +65,44 @@ const CheckoutPage = () => {
   const shipping = shippingFor(totalPrice);
   const total = totalPrice + shipping;
 
-  if (state.items.length === 0 && !busy) return <Navigate to="/cart" replace />;
+  if (state.items.length === 0 && !busy && !unpaid) return <Navigate to="/cart" replace />;
+
+  const finish = (placed: PlacedOrder) => {
+    try {
+      sessionStorage.setItem(LAST_ORDER_KEY, JSON.stringify(placed));
+    } catch {
+      /* private mode – fine */
+    }
+    queryClient.invalidateQueries({ queryKey: ["catalog"] }); // stock just changed
+    clearCart();
+    navigate(`/order-success/${placed.orderNumber}`, { state: placed, replace: true });
+  };
+
+  const payFor = async (placed: PlacedOrder) => {
+    setBusy(true);
+    const r = await payOnline(placed.orderNumber);
+    if (r.status === "paid") {
+      // keep busy=true so the empty-cart redirect doesn't fire before we navigate
+      finish(placed);
+      return;
+    }
+    setBusy(false);
+    if (r.status === "cancelled") {
+      setUnpaid(placed);
+      toast.error("Payment not completed. Your order is saved — tap “Pay now” to try again.");
+    } else {
+      setUnpaid(placed);
+      toast.error(r.message);
+    }
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (unpaid) {
+      // retry payment for the order we already saved (don't create a duplicate)
+      await payFor(unpaid);
+      return;
+    }
     const parsed = checkoutSchema.safeParse(form);
     if (!parsed.success) {
       const errs: Errors = {};
@@ -103,20 +140,27 @@ const CheckoutPage = () => {
     }
 
     const placed: PlacedOrder = result.order;
-    try {
-      sessionStorage.setItem(LAST_ORDER_KEY, JSON.stringify(placed));
-    } catch {
-      /* private mode – fine */
+    if (placed.form.payment === "online") {
+      await payFor(placed);
+      return;
     }
-    queryClient.invalidateQueries({ queryKey: ["catalog"] }); // stock just changed
-    clearCart();
-    navigate(`/order-success/${placed.orderNumber}`, { state: placed, replace: true });
+    finish(placed);
   };
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 lg:px-8">
       <Seo title="Checkout" noindex />
       <h1 className="font-display text-4xl mb-8">Checkout</h1>
+
+      {unpaid && (
+        <div className="mb-8 rounded-sm border border-amber-500/40 bg-amber-50 p-5 text-sm">
+          <p className="mb-1 font-medium">Your order {unpaid.orderNumber} is saved but not paid yet.</p>
+          <p className="text-muted-foreground">
+            Tap “Pay now” to complete the payment. If money was deducted already, please don't pay again —
+            message us on WhatsApp with your order number.
+          </p>
+        </div>
+      )}
 
       {failedOrder && (
         <div className="mb-8 rounded-sm border border-destructive/40 bg-destructive/5 p-5 text-sm">
@@ -206,6 +250,22 @@ const CheckoutPage = () => {
           <section className="space-y-4">
             <h2 className="font-display text-2xl">Payment</h2>
             <div className="space-y-3">
+              {SITE.payments.onlineEnabled && (
+                <label className="flex cursor-pointer gap-3 rounded-sm border border-border p-4 has-[:checked]:border-primary has-[:checked]:bg-muted/50">
+                  <input
+                    type="radio"
+                    name="payment"
+                    checked={form.payment === "online"}
+                    disabled={!!unpaid}
+                    onChange={() => setForm((f) => ({ ...f, payment: "online" }))}
+                    className="mt-1"
+                  />
+                  <span>
+                    <span className="block text-sm font-medium">Pay online (UPI / Card / Netbanking)</span>
+                    <span className="text-xs text-muted-foreground">{SITE.payments.onlineNote}</span>
+                  </span>
+                </label>
+              )}
               {SITE.payments.codEnabled && (
                 <label className="flex cursor-pointer gap-3 rounded-sm border border-border p-4 has-[:checked]:border-primary has-[:checked]:bg-muted/50">
                   <input
@@ -272,7 +332,7 @@ const CheckoutPage = () => {
             </div>
           </dl>
           <Button type="submit" size="lg" className="mt-6 w-full" disabled={busy}>
-            {busy ? "Placing order…" : "Place order"}
+            {busy ? "Please wait…" : unpaid ? "Pay now" : form.payment === "online" ? "Place order & pay" : "Place order"}
           </Button>
           <p className="mt-3 text-center text-xs text-muted-foreground">
             By placing your order you agree to our{" "}

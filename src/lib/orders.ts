@@ -31,7 +31,7 @@ export const checkoutSchema = z.object({
   state: z.string().min(1, "Please choose your state"),
   pincode: z.string().trim().regex(/^[1-9]\d{5}$/, "Enter a valid 6-digit pincode"),
   notes: z.string().trim().max(500).optional(),
-  payment: z.enum(["cod", "upi"]),
+  payment: z.enum(["cod", "upi", "online"]),
 });
 
 export type CheckoutForm = z.infer<typeof checkoutSchema>;
@@ -154,7 +154,9 @@ export const orderWhatsappMessage = (o: PlacedOrder) => {
       `Subtotal: ${formatPrice(o.subtotal)}\n` +
       `Shipping: ${o.shipping === 0 ? "Free" : formatPrice(o.shipping)}\n` +
       `Total: ${formatPrice(o.total)}\n` +
-      `Payment: ${o.form.payment === "cod" ? "Cash on Delivery" : "UPI / Bank transfer"}\n\n` +
+      `Payment: ${
+        o.form.payment === "cod" ? "Cash on Delivery" : o.form.payment === "online" ? "Paid online (Razorpay)" : "UPI / Bank transfer"
+      }\n\n` +
       `Name: ${o.form.name}\nPhone: ${o.form.phone}\n` +
       `Address: ${o.form.address1}${o.form.address2 ? ", " + o.form.address2 : ""}, ${o.form.city}, ${o.form.state} - ${o.form.pincode}`
   );

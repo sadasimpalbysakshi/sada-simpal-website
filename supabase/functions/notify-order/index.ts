@@ -20,7 +20,12 @@ const orderText = (r: Rec) => {
     const opt = [i.size, i.color].filter((x) => x && x !== "One Size").join(", ");
     return `• ${i.quantity} × ${clip(i.name, 80)}${opt ? ` (${clip(opt, 60)})` : ""} — ${inr(i.price * i.quantity)}`;
   });
-  const pay = r.payment_method === "upi" ? "UPI / Bank transfer (to confirm on WhatsApp)" : "Cash on Delivery";
+  const pay =
+    r.payment_method === "online"
+      ? "ONLINE (Razorpay) — wait for the 💳 PAID message before making it"
+      : r.payment_method === "upi"
+        ? "UPI / Bank transfer (to confirm on WhatsApp)"
+        : "Cash on Delivery";
   return {
     subject: `New order ${r.order_number} — ${inr(r.total)}`,
     body: [

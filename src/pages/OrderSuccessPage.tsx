@@ -66,9 +66,15 @@ const OrderSuccessPage = () => {
           <div className="mt-8 rounded-sm bg-secondary/60 p-6 text-sm">
             <h2 className="font-display text-2xl mb-2">What happens next</h2>
             <ol className="mx-auto max-w-md list-decimal space-y-2 pl-5 text-left text-muted-foreground">
-              <li>Tap the button below to send us your order number on WhatsApp.</li>
               <li>
-                {order.form.payment === "upi"
+                {order.form.payment === "online"
+                  ? "Your payment is confirmed. Tap the button below if you'd like to message us about your order on WhatsApp."
+                  : "Tap the button below to send us your order number on WhatsApp."}
+              </li>
+              <li>
+                {order.form.payment === "online"
+                  ? "We start crafting your piece right away."
+                  : order.form.payment === "upi"
                   ? SITE.payments.upiId
                     ? `Pay ${formatPrice(order.total)} to UPI ID ${SITE.payments.upiId} and share the screenshot.`
                     : "We'll share payment details on WhatsApp to confirm your order."
