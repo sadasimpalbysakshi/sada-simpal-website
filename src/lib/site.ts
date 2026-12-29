@@ -37,7 +37,7 @@ export const SITE = {
     // Razorpay: UPI, cards, netbanking, wallets. Needs supabase/razorpay.sql + the 3 Edge Functions.
     onlineEnabled: true,
     onlineNote: "UPI, cards, netbanking & wallets — secure payment by Razorpay.",
-    upiEnabled: true,
+    upiEnabled: false, // manual UPI / bank transfer is switched off (Pay online already covers UPI)
     upiId: "", // e.g. "sakshi@upi" – shown after checkout when set
     upiNote: "We'll share UPI / bank details on WhatsApp to confirm your order.",
   },
