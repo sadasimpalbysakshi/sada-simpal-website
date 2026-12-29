@@ -40,7 +40,7 @@ const FAQS = [
   },
   {
     q: "Can I return or exchange an item?",
-    a: "Unused ready-made items can be returned within 7 days. Damaged or wrong items should be reported within 48 hours with photos. Custom orders can't be returned. See our Shipping & Returns page for details.",
+    a: "No. Every piece is handmade to order, so we don't accept returns or exchanges. If your parcel arrives damaged or with the wrong item, message us within 48 hours of delivery with photos or an unboxing video and we'll make it right. See our Shipping & Returns page for details.",
   },
   {
     q: "How do I wash my crochet items?",

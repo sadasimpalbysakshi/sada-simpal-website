@@ -30,31 +30,29 @@ export const POLICIES: Record<string, Policy> = {
       {
         heading: "Custom & made-to-order pieces",
         body: [
-          "Custom orders take longer — we'll confirm the timeline with you before we begin. As these are made specially for you, they cannot be returned or exchanged unless they arrive damaged.",
+          "Custom orders take longer — we'll confirm the timeline with you before we begin. As these are made specially for you, they cannot be returned or exchanged.",
         ],
       },
       {
-        heading: "Returns & exchanges",
+        heading: "No returns or exchanges",
         body: [
-          "We want you to love what you receive. If something isn't right, tell us within 7 days of delivery.",
+          "Every piece is handmade to order, so all sales are final. We do not accept returns or exchanges, and we do not give refunds for a change of mind, colour or size preference. Please check the product details and message us on WhatsApp with any questions before you order.",
         ],
         list: [
-          "Standard (ready-made) items can be returned within 7 days if they are unused, unwashed and in original packaging.",
-          "If your item arrives damaged or incorrect, message us within 48 hours of delivery with photos or an unboxing video and we'll replace it or refund you.",
-          "Return shipping for change-of-mind returns is paid by the customer.",
-          "Custom orders, hair accessories and personal-use items cannot be returned for hygiene reasons.",
+          "If your parcel arrives damaged or with the wrong item, message us within 48 hours of delivery with photos or an unboxing video. We will check it and replace the item or refund you.",
+          "If we cannot make or deliver your order, we will refund you in full.",
         ],
       },
       {
         heading: "Refunds",
         body: [
-          "Approved refunds are issued to your original payment method (or by UPI/bank transfer for cash-on-delivery orders) within 5–7 working days of us receiving the returned item.",
+          "Where a refund is due (damaged or wrong item, an order we cannot fulfil, or an order cancelled before crafting begins), it is issued to your original payment method within 5–7 working days of approval.",
         ],
       },
       {
         heading: "Cancellations",
         body: [
-          "You can cancel an order before we start making it. Message us on WhatsApp as soon as possible — once crafting has begun, we may not be able to cancel.",
+          "You can cancel an order only before we start making it. Message us on WhatsApp as soon as possible — once crafting has begun, the order cannot be cancelled.",
         ],
       },
     ],

@@ -335,7 +335,7 @@ const CheckoutPage = () => {
             {busy ? "Please wait…" : unpaid ? "Pay now" : form.payment === "online" ? "Place order & pay" : "Place order"}
           </Button>
           <p className="mt-3 text-center text-xs text-muted-foreground">
-            By placing your order you agree to our{" "}
+            Handmade to order — all sales are final, no returns or exchanges. By placing your order you agree to our{" "}
             <Link to="/terms-of-service" className="underline">Terms</Link> and{" "}
             <Link to="/shipping-returns" className="underline">Return policy</Link>.
           </p>

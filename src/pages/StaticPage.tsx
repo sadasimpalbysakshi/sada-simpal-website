@@ -28,7 +28,7 @@ const pageContent: Record<
   "shipping-&-returns": {
     title: "Shipping & Returns",
     content:
-      "We ship across India. Returns accepted within 7 days of delivery.",
+      "We ship across India. All items are handmade to order — no returns or exchanges (damaged or wrong items: tell us within 48 hours).",
   },
   "size-guide": {
     title: "Size Guide",

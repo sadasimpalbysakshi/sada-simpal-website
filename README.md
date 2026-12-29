@@ -39,6 +39,7 @@ npm run build    # production build into dist/
 Never put the Supabase **secret / service_role** key anywhere in this project. The URL and publishable key in `src/lib/supabase.ts` are meant to be public.
 
 ## Changelog
+- **Dec 2026** — **No-returns policy**: Shipping & Returns page, FAQ, product page panel, checkout note and Terms now say every piece is handmade to order — no returns or exchanges; only damaged/wrong items reported within 48 hours are replaced or refunded. Edit the wording in `src/content/policies.ts`.
 - **Dec 2026** — **Manual UPI / bank transfer switched off** (`upiEnabled: false` in `src/lib/site.ts`). Checkout now offers only **Pay online** (Razorpay: UPI, cards, netbanking, wallets).
 - **Dec 2026** — **Cash on Delivery switched off** (`codEnabled: false` in `src/lib/site.ts`; set `true` to bring it back). Payment page, FAQ and policy text now say online payment (Razorpay). The database function still accepts `cod` as a value, but the website no longer offers it.
 - **Dec 2026** — **Razorpay online payments** (UPI / cards / netbanking): new "Pay online" option at checkout; order total always computed on the server; payment confirmed only after signature verification (+ webhook safety net); admin Orders show PAID / NOT paid. Needs `supabase/razorpay.sql`, 3 Edge Functions and 3 secrets — see `supabase/RAZORPAY.md`. Key Secret is never in the code or the browser. Order alerts mention online orders; Telegram also sends "💳 PAID ONLINE".

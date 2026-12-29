@@ -421,7 +421,7 @@ const ProductPage = () => {
               <AccordionContent className="text-sm text-muted-foreground">
                 Made and dispatched in {SITE.shipping.dispatchDays}, delivered in about{" "}
                 {SITE.shipping.deliveryDays}. Free shipping above{" "}
-                {formatPrice(SITE.shipping.freeAbove)}.{" "}
+                {formatPrice(SITE.shipping.freeAbove)}. Handmade to order — no returns or exchanges.{" "}
                 <Link to="/shipping-returns" className="underline">
                   Read the full policy
                 </Link>
